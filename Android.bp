@@ -1,0 +1,52 @@
+//cc_library {
+//    name: "lunasvg",
+//    srcs: [
+//        "source/*.cpp",
+//    ],
+//    export_include_dirs: [
+//        "include",
+//        "plutovg/include"
+//        ],
+//    cflags: [
+//        "-O2",
+//        "-fno-exceptions",
+//        "-fno-rtti",
+//        "-Wno-ignored-qualifiers",
+//        "-Wno-unused-parameter",
+//        ],
+//    cpp_std: "c++17",
+//    host_supported: true,
+//    vendor_available: true,
+//    recovery_available: true,
+//}
+
+// 1. Plutovg 静态库
+cc_library_static {
+    name: "libplutovg",
+    srcs: [
+        "plutovg/source/*.c",
+    ],
+    local_include_dirs: [
+        "plutovg/include",
+        "plutovg/source",
+    ],
+    cflags: ["-std=c11", "-O2", "-Wno-ignored-qualifiers", "-Wno-unused-parameter"],
+    stl: "none",
+}
+
+// 2. LunaSVG 静态库
+cc_library_static {
+    name: "liblunasvg",
+    srcs: [
+        "source/*.cpp",
+    ],
+    local_include_dirs: [
+        "include",
+        "source",
+        "plutovg/include",
+        "plutovg/source",
+    ],
+    cflags: ["-std=c++17", "-fno-exceptions", "-fno-rtti", "-O2", "-Wno-ignored-qualifiers", "-Wno-unused-parameter"],
+    static_libs: ["libplutovg"],
+    stl: "c++_static",
+}
